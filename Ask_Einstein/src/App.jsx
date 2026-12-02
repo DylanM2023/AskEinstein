@@ -58,8 +58,8 @@ function App() {
         }
     };
 
-    // Bound the enter key submit whatever is in input box
-    // Bound backspace to clearing the chat
+    // Bound the enter key to submit whatever is in input box
+    // Bound delete to clearing the chat
     const handleKeyDown = (e) => {
         if (e.key === "Enter") {
             MessageHandler()
@@ -76,16 +76,30 @@ function App() {
         <div className="flex-col w-full justify-items-center py-3">
             <h2 className="text-2xl">Messages</h2>
 
-            <div className="message-container border-2 w-2/3 h-100 overflow-y-scroll">
+            <div className="message-container flex-col border-2 w-2/3 h-100 overflow-y-scroll">
                 {history.map((m, i) => (
-                    <div key={i}>
-                        <strong>{m.sender === "user" ? "You" : "Bot"}:</strong> {m.text}
+                    <div key={i} className="w-fit m-2 border-2 p-2 rounded-2xl">
+                        <strong>{m.sender === "user" ? "You" : "Einstein"}:</strong> {m.text}
                     </div>
                 ))}
+                {/* Options buttons for current node */}
+                {!ended && (
+                    <div className="w-2/3 flex flex-wrap gap-2 py-1 m-2 text-sm">
+                        {options.map((label) => (
+                            <button
+                            key={label}
+                            className="p-1 border-2 hover:bg-blue-50"
+                            onClick={() => MessageHandler(label)}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                )}
             </div>
 
             {/* Options buttons for current node */}
-            {!ended && (
+            {/* {!ended && (
                 <div className="w-2/3 flex flex-wrap gap-2 py-2">
                     {options.map((label) => (
                         <button
@@ -97,7 +111,7 @@ function App() {
                         </button>
                     ))}
                 </div>
-            )}
+            )} */}
 
             <div className="w-2/3 flex gap-10 py-2">
                 <input 
