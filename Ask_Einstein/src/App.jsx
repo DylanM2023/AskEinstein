@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState} from "react";
 
 const API = "http://localhost:3000"
 
@@ -9,15 +9,18 @@ function App() {
     const [nodeId, setNodeId] = useState(null);
     const [options, setOptions] = useState([]);
     const [ended, setEnded] = useState(null);
+    const [isLoading, setIsLoading] = useState(true)
 
     const startConversation = async () => {
         try {
             const response = await fetch(`${API}/api/start`);
+            setIsLoading(true)
             const data = await response.json();
             setNodeId(data.nodeId);
             setOptions(data.options);
             setEnded(false);
             setHistory([{sender: "bot", text: data.message}]);
+            setIsLoading(false)
         } catch (err) {
             setHistory([{sender: "bot", text: `Couldn't reach the server: ${err.message}`}]);
         }
@@ -72,15 +75,24 @@ function App() {
 
     return(
     <>
-        <h1 className="font-bold text-6xl">AskEinstein?</h1>
-        <div className="flex-col w-full justify-items-center py-3">
-            <h2 className="text-2xl">Messages</h2>
-
-            <div className="message-container flex-col border-2 w-2/3 h-100 overflow-y-scroll">
-                {history.map((m, i) => (
-                    <div key={i} className="w-fit m-2 border-2 p-2 rounded-2xl">
-                        <strong>{m.sender === "user" ? "You" : "Einstein"}:</strong> {m.text}
-                    </div>
+    <nav className="font-bold p-3 bg-black text-white flex"><h1 className="grow text-6xl">AskEinstein?</h1> <button className="text-2xl border-2 border-white p-2 rounded-xl">Dark/Light</button></nav>
+        <div className="flex-col w-full justify-items-center py-16">
+            <div className="message-container flex-col border-2 w-1/2 h-125 overflow-y-scroll">
+                {history.map((m, i) => (<>
+                            {m.sender === "user" ? <>
+                            <div className="justify-items-end">
+                                <div key={i} className="w-fit m-2 border-2 p-2 rounded-2xl">
+                                    <strong>You:</strong> {m.text}
+                                </div>
+                            </div>
+                            </>:<>
+                                <div className="">
+                                    <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
+                                        <strong>Einstein</strong> {m.text}
+                                    </div>
+                                </div>
+                            </>}
+                        </>
                 ))}
                 {/* Options buttons for current node */}
                 {!ended && (
@@ -96,34 +108,27 @@ function App() {
                         ))}
                     </div>
                 )}
+                {/* Loading animation which pulses three dots when isLoading is true */}
+                {isLoading && (
+                        <div className="w-fit mx-2 border-2 p-2 gap-1 rounded-2xl flex justify-items-center">
+                            <span className="size-3 animate-pulse rounded-full bg-black"></span>
+                            <span className="size-3 animate-pulse rounded-full bg-black [animation-delay:0.2s]"></span>
+                            <span className="size-3 animate-pulse rounded-full bg-black [animation-delay:0.4s]"></span>
+                        </div>
+                )}
             </div>
 
-            {/* Options buttons for current node */}
-            {/* {!ended && (
-                <div className="w-2/3 flex flex-wrap gap-2 py-2">
-                    {options.map((label) => (
-                        <button
-                        key={label}
-                        className="p-2 border-2 rounded-2xl hover:bg-blue-50"
-                        onClick={() => MessageHandler(label)}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </div>
-            )} */}
-
-            <div className="w-2/3 flex gap-10 py-2">
+            <div className="w-1/2 flex gap-10 py-2">
                 <input 
-                className="border-2 grow max-w-2/3" type="search" 
-                placeholder={ended ? "Conversation ended, press Restart" : "Or type your answer"}
-                value={message} 
-                disabled ={ended}
-                onChange={(e)=>{setMessage(e.target.value)}}
-                onKeyDown={handleKeyDown}
+                    className="border-2 grow max-w-1/" type="search" 
+                    placeholder={ended ? "Conversation ended, press Restart" : " Or type your answer"}
+                    value={message} 
+                    disabled ={ended}
+                    onChange={(e)=>{setMessage(e.target.value)}}
+                    onKeyDown={handleKeyDown}
                 />
-                <div className=" jusrobject-right flex gap-2">
-                    <button className="p-2 border-2 rounded-2xl hover:bg-blue-50" onClick={() => MessageHandler()}>Enter</button>
+                <div className="flex gap-2">
+                    <button className="p-2 border-2 rounded-2xl hover:bg-blue-50 px-4" onClick={() => MessageHandler()}>Enter</button>
                     <button className="p-2 border-2 rounded-2xl hover:bg-blue-50" onClick={startConversation}>Restart</button>
                 </div>
             </div>
