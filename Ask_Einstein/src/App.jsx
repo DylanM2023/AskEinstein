@@ -1,6 +1,7 @@
 import { useEffect, useState} from "react";
 
 const API = "http://localhost:3000"
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function App() {
 
@@ -12,17 +13,19 @@ function App() {
     const [isLoading, setIsLoading] = useState(true)
 
     const startConversation = async () => {
+        setIsLoading(true)
         try {
             const response = await fetch(`${API}/api/start`);
-            setIsLoading(true)
             const data = await response.json();
+            await sleep(1000);
             setNodeId(data.nodeId);
             setOptions(data.options);
             setEnded(false);
             setHistory([{sender: "bot", text: data.message}]);
-            setIsLoading(false)
         } catch (err) {
             setHistory([{sender: "bot", text: `Couldn't reach the server: ${err.message}`}]);
+        } finally {
+            setIsLoading(false);
         }
     }
 
@@ -40,6 +43,7 @@ function App() {
 
         //this clears the input box after sending
         setMessage("");
+        setIsLoading(true);
 
         try {
             // Send current node and user's choice to backend
@@ -50,6 +54,7 @@ function App() {
             });
 
             const data = await response.json();
+            await sleep(1500);
 
             // Move to next node and add bot's reply
             setNodeId(data.nodeId);
@@ -58,6 +63,8 @@ function App() {
             setHistory((prev) => [...prev, {sender: "bot", text: data.message}]);
         } catch (err) {
             setHistory((prev) => [...prev, {sender: "bot", text: `Error: ${err.message}`}])
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -95,7 +102,7 @@ function App() {
                         </>
                 ))}
                 {/* Options buttons for current node */}
-                {!ended && (
+                {!ended && !isLoading && (
                     <div className="w-2/3 flex flex-wrap gap-2 py-1 m-2 text-sm">
                         {options.map((label) => (
                             <button
