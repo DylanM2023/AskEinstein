@@ -83,8 +83,8 @@ function App() {
     return(
     <>
     <h1 className="font-bold p-2 bg-black text-white lg:text-6xl text-3xl text-center">AskEinstein?</h1>
-        <div className="flex-col w-full justify-items-center py-16 bg-[url(assets/transparent-doodles.png)]">
-            <div className="message-container flex-col border-2 lg:w-1/2 w-5/6 lg:h-125 h-110 overflow-y-scroll bg-white">
+        <div className="flex-col w-full justify-items-center py-16 bg-[url(assets/transparent-doodles.png)] dark:bg-[url(assets/transparent-doodles-white.png)] dark:bg-mist-900">
+            <div className="message-container flex-col border-2 lg:w-1/2 w-5/6 lg:h-125 h-110 overflow-y-scroll bg-white dark:bg-mist-600">
                 {history.map((m, i) => (<>
                             {m.sender === "user" ? <>
                                 <div className="justify-items-end">
@@ -107,7 +107,7 @@ function App() {
                         {options.map((label) => (
                             <button
                             key={label}
-                            className="p-1 border-2 hover:bg-blue-50"
+                            className="p-1 border-2 hover:bg-blue-50 hover:dark:bg-mist-500"
                             onClick={() => MessageHandler(label)}
                             >
                                 {label}
@@ -125,9 +125,9 @@ function App() {
                 )}
             </div>
 
-            <div className="lg:w-1/2 w-5/6 flex lg:gap-10 gap-2 py-2 bg-white">
+            <div className="lg:w-1/2 w-5/6 flex lg:gap-10 gap-2 py-2">
                 <input 
-                    className="border-2 grow w-1/2 lg:w-1/3" type="search" 
+                    className="border-2 grow w-1/2 lg:w-1/3 bg-white dark:bg-mist-600" type="search" 
                     placeholder={ended ? "Conversation ended, press Restart" : "Or type (max 100)"}
                     value={message} 
                     disabled ={ended}
@@ -136,8 +136,8 @@ function App() {
                     maxLength={100}
                 />
                 <div className="flex lg:gap-2 gap-0.5">
-                    <button className="lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50 lg:px-4 px-2" onClick={() => MessageHandler()}>Enter</button>
-                    <button className="lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50" onClick={startConversation}>Restart</button>
+                    <button className="bg-white dark:dark:bg-mist-600 lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50 hover:dark:bg-mist-500 lg:px-4 px-2" onClick={() => MessageHandler()}>Enter</button>
+                    <button className="bg-white dark:dark:bg-mist-600 lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50 hover:dark:bg-mist-500" onClick={startConversation}>Restart</button>
                 </div>
             </div>
             
