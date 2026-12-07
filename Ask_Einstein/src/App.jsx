@@ -88,7 +88,7 @@ function App() {
                 {history.map((m, i) => (<>
                             {m.sender === "user" ? <>
                             <div className="justify-items-end">
-                                <div key={i} className="w-fit m-2 border-2 p-2 rounded-2xl">
+                                <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
                                     <strong>You:</strong> {m.text}
                                 </div>
                             </div>
@@ -128,19 +128,21 @@ function App() {
             <div className="w-1/2 flex gap-10 py-2">
                 <input 
                     className="border-2 grow max-w-1/" type="search" 
-                    placeholder={ended ? "Conversation ended, press Restart" : " Or type your answer"}
+                    placeholder={ended ? "Conversation ended, press Restart" : "Or type (max 100 words)"}
                     value={message} 
                     disabled ={ended}
                     onChange={(e)=>{setMessage(e.target.value)}}
                     onKeyDown={handleKeyDown}
+                    maxLength={100}
                 />
                 <div className="flex gap-2">
                     <button className="p-2 border-2 rounded-2xl hover:bg-blue-50 px-4" onClick={() => MessageHandler()}>Enter</button>
                     <button className="p-2 border-2 rounded-2xl hover:bg-blue-50" onClick={startConversation}>Restart</button>
                 </div>
             </div>
+            
         </div>
-
+        <footer className="text-center">&copy;2026 Group-19 Project Ask_Einstein</footer>
     </>
     );
 };
