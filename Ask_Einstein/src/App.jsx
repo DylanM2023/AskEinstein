@@ -82,20 +82,20 @@ function App() {
 
     return(
     <>
-    <nav className="font-bold p-3 bg-black text-white flex"><h1 className="grow text-6xl">AskEinstein?</h1> <button className="text-2xl border-2 border-white p-2 rounded-xl">Dark/Light</button></nav>
-        <div className="flex-col w-full justify-items-center py-16">
-            <div className="message-container flex-col border-2 w-1/2 h-125 overflow-y-scroll">
+    <h1 className="font-bold p-2 bg-black text-white lg:text-6xl text-3xl text-center">AskEinstein?</h1>
+        <div className="flex-col w-full justify-items-center py-16 bg-[url(assets/transparent-doodles.png)]">
+            <div className="message-container flex-col border-2 lg:w-1/2 w-5/6 lg:h-125 h-110 overflow-y-scroll bg-white">
                 {history.map((m, i) => (<>
                             {m.sender === "user" ? <>
-                            <div className="justify-items-end">
-                                <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
-                                    <strong>You:</strong> {m.text}
+                                <div className="justify-items-end">
+                                    <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
+                                        <strong>You:</strong> {m.text}
+                                    </div>
                                 </div>
-                            </div>
                             </>:<>
                                 <div className="">
                                     <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
-                                        <strong>Einstein</strong> {m.text}
+                                        <strong>Einstein:</strong> {m.text}
                                     </div>
                                 </div>
                             </>}
@@ -125,24 +125,24 @@ function App() {
                 )}
             </div>
 
-            <div className="w-1/2 flex gap-10 py-2">
+            <div className="lg:w-1/2 w-5/6 flex lg:gap-10 gap-2 py-2 bg-white">
                 <input 
-                    className="border-2 grow max-w-1/" type="search" 
-                    placeholder={ended ? "Conversation ended, press Restart" : "Or type (max 100 words)"}
+                    className="border-2 grow w-1/2 lg:w-1/3" type="search" 
+                    placeholder={ended ? "Conversation ended, press Restart" : "Or type (max 100)"}
                     value={message} 
                     disabled ={ended}
                     onChange={(e)=>{setMessage(e.target.value)}}
                     onKeyDown={handleKeyDown}
                     maxLength={100}
                 />
-                <div className="flex gap-2">
-                    <button className="p-2 border-2 rounded-2xl hover:bg-blue-50 px-4" onClick={() => MessageHandler()}>Enter</button>
-                    <button className="p-2 border-2 rounded-2xl hover:bg-blue-50" onClick={startConversation}>Restart</button>
+                <div className="flex lg:gap-2 gap-0.5">
+                    <button className="lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50 lg:px-4 px-2" onClick={() => MessageHandler()}>Enter</button>
+                    <button className="lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50" onClick={startConversation}>Restart</button>
                 </div>
             </div>
             
         </div>
-        <footer className="text-center">&copy;2026 Group-19 Project Ask_Einstein</footer>
+        <footer className="text-center font-bold border-t-2">&copy;2026 Group-19 Project Ask_Einstein</footer>
     </>
     );
 };
