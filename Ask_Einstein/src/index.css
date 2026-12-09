@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@theme {
+    --font-dyslexic: "Atkinson Hyperlegible", "Lexend", Verdana, sans-serif;
+    --color-main_dark: #0F0F0F;
+    --color-main_light: #D9D9D9;
+}

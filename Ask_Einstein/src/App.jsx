@@ -82,19 +82,19 @@ function App() {
 
     return(
     <>
-    <h1 className="font-bold p-2 bg-black text-white lg:text-6xl text-3xl text-center">AskEinstein?</h1>
-        <div className="flex-col w-full justify-items-center py-16 bg-[url(assets/transparent-doodles.png)] dark:bg-[url(assets/transparent-doodles-white.png)] dark:bg-mist-900">
-            <div className="message-container flex-col border-2 lg:w-1/2 w-5/6 lg:h-125 h-110 overflow-y-scroll bg-white dark:bg-mist-600">
+    <h1 className="p-4 bg-black text-white lg:text-6xl text-4xl text-center">AskEinstein?</h1>
+        <div className="flex-col w-full justify-items-center py-8 dark:text-white text-sm">
+            <div className="message-container flex-col border-2 border-black lg:w-1/2 w-11/12 lg:h-125 h-120 overflow-y-auto overflow-x-clip bg-main_dark/20 dark:bg-main_light/20 dark:border-white">
                 {history.map((m, i) => (<>
                             {m.sender === "user" ? <>
-                                <div className="justify-items-end">
-                                    <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
+                                <div className="justify-items-end ">
+                                    <div key={i} className="max-w-2/3 m-2 border-2 border-black p-2 rounded-b-2xl rounded-tl-2xl dark:bg-main_dark bg-main_light">
                                         <strong>You:</strong> {m.text}
                                     </div>
                                 </div>
                             </>:<>
                                 <div className="">
-                                    <div key={i} className="max-w-2/3 m-2 border-2 p-2 rounded-2xl">
+                                    <div key={i} className="max-w-2/3 w-fit m-2 border-2 border-black p-2 rounded-b-2xl rounded-tr-xl dark:bg-main_dark bg-main_light">
                                         <strong>Einstein:</strong> {m.text}
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@ function App() {
                         {options.map((label) => (
                             <button
                             key={label}
-                            className="p-1 border-2 hover:bg-blue-50 hover:dark:bg-mist-500"
+                            className="p-1 border-2 border-black dark:bg-main_dark bg-main_light rounded-b-2xl rounded-tr-xl hover:font-bold hover:border-4 animate-bounce"
                             onClick={() => MessageHandler(label)}
                             >
                                 {label}
@@ -117,18 +117,18 @@ function App() {
                 )}
                 {/* Loading animation which pulses three dots when isLoading is true */}
                 {isLoading && (
-                        <div className="w-fit mx-2 border-2 p-2 gap-1 rounded-2xl flex justify-items-center">
-                            <span className="size-3 animate-pulse rounded-full bg-black"></span>
-                            <span className="size-3 animate-pulse rounded-full bg-black [animation-delay:0.2s]"></span>
-                            <span className="size-3 animate-pulse rounded-full bg-black [animation-delay:0.4s]"></span>
+                        <div className="w-fit m-2 border-2 border-black p-2 gap-1 rounded-2xl flex justify-items-center bg-main_dark">
+                            <span className="size-3 animate-pulse rounded-full bg-black dark:bg-main_light"></span>
+                            <span className="size-3 animate-pulse rounded-full bg-black dark:bg-main_light [animation-delay:0.2s]"></span>
+                            <span className="size-3 animate-pulse rounded-full bg-black dark:bg-main_light [animation-delay:0.4s]"></span>
                         </div>
                 )}
             </div>
 
-            <div className="lg:w-1/2 w-5/6 flex lg:gap-10 gap-2 py-2">
+            <div className="lg:w-1/2 w-11/12 flex lg:gap-10 gap-2 py-2">
                 <input 
-                    className="border-2 grow w-1/2 lg:w-1/3 bg-white dark:bg-mist-600" type="search" 
-                    placeholder={ended ? "Conversation ended, press Restart" : "Or type (max 100)"}
+                    className="border-2 grow w-1/2 lg:w-1/3 max-h-10 bg-main_light dark:bg-main_dark" type="search" 
+                    placeholder={ended ? "Conversation ended, press Restart" : "  Type (max 100)"}
                     value={message} 
                     disabled ={ended}
                     onChange={(e)=>{setMessage(e.target.value)}}
@@ -136,13 +136,21 @@ function App() {
                     maxLength={100}
                 />
                 <div className="flex lg:gap-2 gap-0.5">
-                    <button className="bg-white dark:dark:bg-mist-600 lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50 hover:dark:bg-mist-500 lg:px-4 px-2" onClick={() => MessageHandler()}>Enter</button>
-                    <button className="bg-white dark:dark:bg-mist-600 lg:p-2 p-1 border-2 rounded-2xl hover:bg-blue-50 hover:dark:bg-mist-500" onClick={startConversation}>Restart</button>
+                    <button 
+                        className="dark:dark:bg-main_dark text-black bg-main_light lg:p-2 p-2 border-2 
+                        dark:border-white dark:text-white rounded-2xl 
+                        hover:font-bold hover:border-4 lg:px-4 active:font-bold active:border-4" 
+                        onClick={() => MessageHandler()}>Send</button>
+                    <button 
+                        className="dark:dark:bg-main_dark text-black bg-main_light lg:p-2 p-2 border-2 
+                        dark:border-white dark:text-white rounded-2xl 
+                        hover:font-bold hover:border-4 lg:px-4 
+                        active:font-bold active:border-4"
+                        onClick={startConversation}>Reset</button>
                 </div>
             </div>
             
         </div>
-        <footer className="text-center font-bold border-t-2">&copy;2026 Group-19 Project Ask_Einstein</footer>
     </>
     );
 };
